@@ -1,4 +1,4 @@
-﻿using GalaSoft.MvvmLight.Command;
+﻿using CommunityToolkit.Mvvm.Input;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -19,13 +19,22 @@ namespace CanvasDrawing
         private const int maxPointsCount = 60;
         public ObservableCollection<Point> VisiblePoints { get; } = new();
         public ICommand MouseMoveCommand { get; }
+        public ICommand MouseDownCommand { get; }
+        public ICommand MouseUpCommand { get; }
+
+        public bool IsMousePressed { get => field; set {
+                field = value;
+                OnPropertyChanged();
+            } } = false;
 
         public MainViewModel()
         {
-            MouseMoveCommand = new RelayCommand<MouseEventArgs>(OnMouseMove);
+            MouseMoveCommand = new RelayCommand<MouseEventArgs>(OnMouseMove, _ => { return IsMousePressed; });
+            MouseDownCommand = new RelayCommand<MouseButtonEventArgs>(OnMouseDown);
+            MouseUpCommand = new RelayCommand<MouseButtonEventArgs>(OnMouseUp);
         }
 
-        private void OnMouseMove(MouseEventArgs args)
+        private void OnMouseMove(MouseEventArgs? args)
         {
             if (args?.Source is UIElement source)
             {
@@ -39,5 +48,14 @@ namespace CanvasDrawing
             }
         }
 
+        private void OnMouseDown(MouseButtonEventArgs? args) 
+        {
+            IsMousePressed = true;
+        }
+
+        private void OnMouseUp(MouseButtonEventArgs? args)
+        {
+            IsMousePressed = false;
+        }
     }
 }
