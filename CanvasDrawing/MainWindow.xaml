@@ -17,16 +17,23 @@
 
 			<ItemsControl.ItemTemplate>
 				<DataTemplate>
-					<Ellipse Width="10" Height="10" Fill="#40FF81" Opacity="0.75" />
+					<!--Ellipse Width="10" Height="10" Fill="#40FF81" Opacity="0.75" /-->
+					<Line 
+						Stroke="Blue" 
+						StrokeThickness="3"
+						X1="{Binding X1}"
+						X2="{Binding X2}"
+						Y1="{Binding Y1}"
+						Y2="{Binding Y2}"/>
 				</DataTemplate>
 			</ItemsControl.ItemTemplate>
 
-			<ItemsControl.ItemContainerStyle>
+			<!--ItemsControl.ItemContainerStyle>
 				<Style TargetType="ContentPresenter">
 					<Setter Property="Canvas.Left" Value="{Binding X}"/>
 					<Setter Property="Canvas.Top" Value="{Binding Y}"/>
 				</Style>
-			</ItemsControl.ItemContainerStyle>
+			</ItemsControl.ItemContainerStyle-->
 		</ItemsControl>
 
 		<Canvas Background="Transparent">

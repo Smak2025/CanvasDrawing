@@ -17,7 +17,7 @@ namespace CanvasDrawing
         private void OnPropertyChanged([CallerMemberName] string name = null) =>
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
         private const int maxPointsCount = 60;
-        public ObservableCollection<Point> VisiblePoints { get; } = new();
+        public ObservableCollection<PointPair> VisiblePoints { get; } = new();
         public ICommand MouseMoveCommand { get; }
         public ICommand MouseDownCommand { get; }
         public ICommand MouseUpCommand { get; }
@@ -39,8 +39,7 @@ namespace CanvasDrawing
             if (args?.Source is UIElement source)
             {
                 var position = args.GetPosition(source);
-                VisiblePoints.Add(position);
-
+                VisiblePoints.Add(new PointPair(VisiblePoints.Last().Point2, position));
                 if (VisiblePoints.Count > maxPointsCount)
                 {
                     VisiblePoints.RemoveAt(0);
@@ -53,6 +52,10 @@ namespace CanvasDrawing
             IsMousePressed = true;
             if (args?.Source is UIElement source)
             {
+                VisiblePoints.Add(
+                    new PointPair(args.GetPosition(source), 
+                    args.GetPosition(source)
+                ));
                 Mouse.Capture(source);
             }
         }
