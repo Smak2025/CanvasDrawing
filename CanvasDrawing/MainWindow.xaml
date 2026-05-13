@@ -15,18 +15,14 @@
 				</ItemsPanelTemplate>
 			</ItemsControl.ItemsPanel>
 
-			<ItemsControl.ItemTemplate>
-				<DataTemplate>
-					<!--Ellipse Width="10" Height="10" Fill="#40FF81" Opacity="0.75" /-->
-					<Line 
-						Stroke="Blue" 
-						StrokeThickness="3"
-						X1="{Binding X1}"
-						X2="{Binding X2}"
-						Y1="{Binding Y1}"
-						Y2="{Binding Y2}"/>
+			<ItemsControl.Resources>
+				<DataTemplate DataType="{x:Type local:Circle}">
+					
 				</DataTemplate>
-			</ItemsControl.ItemTemplate>
+				<DataTemplate DataType="{x:Type local:Square}">
+
+				</DataTemplate>
+			</ItemsControl.Resources>
 
 			<!--ItemsControl.ItemContainerStyle>
 				<Style TargetType="ContentPresenter">
