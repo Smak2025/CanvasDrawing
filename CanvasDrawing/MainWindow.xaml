@@ -37,13 +37,13 @@
 						PassEventArgsToCommand="True"/>
 				</i:EventTrigger>
 
-				<i:EventTrigger EventName="MouseButtonDown">
+				<i:EventTrigger EventName="MouseDown">
 					<i:InvokeCommandAction
 						Command="{Binding MouseDownCommand}"
 						PassEventArgsToCommand="True"/>
 				</i:EventTrigger>
 
-				<i:EventTrigger EventName="MouseButtonUp">
+				<i:EventTrigger EventName="MouseUp">
 					<i:InvokeCommandAction
 					Command="{Binding MouseUpCommand}"
 					PassEventArgsToCommand="True"/>

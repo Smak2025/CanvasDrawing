@@ -51,11 +51,19 @@ namespace CanvasDrawing
         private void OnMouseDown(MouseButtonEventArgs? args) 
         {
             IsMousePressed = true;
+            if (args?.Source is UIElement source)
+            {
+                Mouse.Capture(source);
+            }
         }
 
         private void OnMouseUp(MouseButtonEventArgs? args)
         {
             IsMousePressed = false;
+            if (args?.Source is UIElement source)
+            {
+                Mouse.Capture(null);
+            }
         }
     }
 }
